@@ -22,6 +22,20 @@ export declare function WaitingSurface(props: Waiting & { children: ReactNode; c
 
 export declare function FolderPicker(props: { onChoose: (path: string) => void; policy?: 'share' | 'home' | 'mount' | 'data' | 'personal'; newFolder?: boolean; defaultName?: string; initialPath?: string; hint?: string }): import('react').JSX.Element;
 
+export type ModuleFolder = { name: string; path: string; reason?: string };
+export type ModuleFolderSource = {
+    id: string;
+    list: (path: string) => Promise<{ roots?: ModuleFolder[]; folders: ModuleFolder[]; selectable: boolean }>;
+};
+export declare function ModuleFolderPicker(props: {
+    source: ModuleFolderSource;
+    path: string;
+    onNavigate: (path: string) => void;
+    onChoose: (path: string) => void;
+    unavailable: string;
+    children?: ReactNode;
+}): import('react').JSX.Element;
+
 /** One entry of the section navigation: a part of a section or an object. */
 export type SectionItem = {
     id: string;

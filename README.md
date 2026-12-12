@@ -140,6 +140,14 @@ not describe them.
 A module can register a `tasks` component for the shared task list. The host also exposes Radix
 Tabs and the policy-aware `FolderPicker` through the SDK.
 
+Use `ModuleFolderPicker` for existing local directories with a module-specific access policy.
+Check that the host exports it before rendering. Older hosts should prompt for a core update.
+Give the source a stable ID unique to the module and policy. Its `list("")` returns the roots.
+A root with a reason cannot be opened. For a directory, return its child folders and an explicit
+`selectable` flag. The picker only offers selection and optional child actions for an approved path.
+The module controls the current path through `onNavigate` and commits the selection in `onChoose`.
+Keep access checks in the service for every listing, write and task submission.
+
 Modules that contribute `tasks` can also register `taskHistory` with `queryKey`,
 `status(): Promise<{ canClear: boolean }>` and `clear(): Promise<unknown>`. The shell includes
 these providers in its shared Clear history action, refreshes the task history status and the
