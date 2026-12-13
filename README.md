@@ -113,6 +113,14 @@ A module can also register a `backgroundIndicator` component, which the applicat
 next to ongoing tasks. Return `null` when idle. The module owns its activity state, accessible
 labels, navigation and the confirmation of stop actions.
 
+On phones the host mounts this component inside Tasks and passes an optional
+`reportActivity` callback. Report the full list of active items from an effect whenever
+it changes, including an empty list on completion. Give each item a stable `id` within
+the module. If an item represents a core job, include its `jobId` to avoid counting the
+same work twice. Keep history out of the report. Provide a link or controls inside Tasks.
+When the module already renders those items through `tasks`, the indicator can return
+`null` after reporting. Keep the desktop indicator when the callback is absent.
+
 ### Shared dialogs
 
 Use `DialogContent` from `@panasms/ui` inside a Radix Root and Portal with the shared
