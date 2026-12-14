@@ -1,7 +1,7 @@
 export type GrantRequest = {
   connectionId: string
   consumer: string
-  capability: 'google-drive' | 'google-drive-readonly' | 'dropbox-files' | 'github-repositories'
+  capability: 'google-drive' | 'google-drive-readonly' | 'dropbox-files' | 'onedrive-files' | 'github-repositories'
 }
 export type ExternalGrant = {
   id: string
@@ -19,7 +19,7 @@ export declare function GoogleConnect(props: {
 }): import('react').JSX.Element | null
 
 export declare function ProviderConnect(props: {
-  providerId: 'google' | 'github' | 'dropbox'
+  providerId: 'google' | 'github' | 'dropbox' | 'onedrive'
   link?: boolean
   grant?: GrantRequest
   onComplete?: (grantId?: string) => void
